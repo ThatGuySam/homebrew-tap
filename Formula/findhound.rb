@@ -1,8 +1,8 @@
 class Findhound < Formula
   desc "Search AI conversations from every app and jump back into them"
   homepage "https://github.com/ThatGuySam/findhound"
-  url "https://github.com/ThatGuySam/findhound/releases/download/findhound-0.1.0/findhound-0.1.0.tar.gz"
-  sha256 "0a99803c104fb8a2fa87b5c93a69cc70a0d2e9cc39f781b6b296b4e5df3d95e6"
+  url "https://github.com/ThatGuySam/findhound/releases/download/findhound-0.1.1/findhound-0.1.1.tar.gz"
+  sha256 "7a5068f8986c9c9877c47cf79a1c1043aaf62805be3d9f3fefb72c9e0e20d3c8"
 
   depends_on arch: :arm64
   depends_on macos: :sequoia
@@ -17,6 +17,8 @@ class Findhound < Formula
     <<~EOS
       Open the app and put it in Applications. Do this after an upgrade too:
         findhound app
+      If that isn't found, or an older copy answers, this always runs the new one:
+        #{opt_bin}/findhound app
       Or search from the terminal:
         findhound refresh
         findhound search calendar import
@@ -27,7 +29,7 @@ class Findhound < Formula
   end
 
   test do
-    ENV["RECALL_HOME"] = testpath/"store"
+    ENV["FINDHOUND_HOME"] = testpath/"store"
     ENV["FINDER_ROOTS"] = ""
     session = "11111111-1111-4111-8111-111111111111"
     (testpath/".claude/projects/x/#{session}.jsonl").write <<~JSON
