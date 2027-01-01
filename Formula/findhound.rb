@@ -1,8 +1,8 @@
 class Findhound < Formula
   desc "Search AI conversations from every app and jump back into them"
   homepage "https://github.com/ThatGuySam/findhound"
-  url "https://github.com/ThatGuySam/findhound/releases/download/findhound-0.1.1/findhound-0.1.1.tar.gz"
-  sha256 "7a5068f8986c9c9877c47cf79a1c1043aaf62805be3d9f3fefb72c9e0e20d3c8"
+  url "https://github.com/ThatGuySam/findhound/releases/download/findhound-0.1.2/findhound-0.1.2.tar.gz"
+  sha256 "b9239e8c65ea19c7b506436c0b95d058cb02ec3e6d0198cdc96c08987816d2fc"
 
   depends_on arch: :arm64
   depends_on macos: :sequoia
