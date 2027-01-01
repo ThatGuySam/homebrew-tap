@@ -34,3 +34,25 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: bash scripts/verify-macos.sh
+  findhound:
+    needs: tests
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Install the way people do, then search a sample
+        run: |
+          tap="$(brew --repository)/Library/Taps/thatguysam"
+          mkdir -p "$tap"
+          ln -s "$GITHUB_WORKSPACE" "$tap/homebrew-tap"
+          brew install thatguysam/tap/findhound
+          brew style thatguysam/tap/findhound
+          brew audit --formula thatguysam/tap/findhound
+          brew test thatguysam/tap/findhound
+          findhound --version
+          findhound app
+          sleep 8
+          pgrep -f "^/Applications/Findhound.app/Contents/MacOS/Findhound"
+          brew uninstall findhound
