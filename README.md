@@ -2,9 +2,30 @@
 
 [![Validate tap](https://github.com/ThatGuySam/homebrew-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/ThatGuySam/homebrew-tap/actions/workflows/ci.yml)
 
+## Findhound
+
+Find your AI conversations from every app and jump back into them. This installs the
+Mac app and the `findhound` command.
+
+```sh
+brew install thatguysam/tap/findhound
+findhound app
+```
+
+The second line puts the app in Applications and opens it. Run it again after an
+upgrade. To search from the terminal instead, start with `findhound refresh`, then
+try `findhound search calendar import`.
+
+It needs a Mac with Apple silicon and macOS 15 or later. Apple hasn't checked the app,
+because it isn't signed with a developer account. Its code is at
+[ThatGuySam/findhound](https://github.com/ThatGuySam/findhound). The index stays on your
+Mac, and uninstalling leaves it in `~/Library/Application Support/Findhound`.
+
+## Try Omarchy
+
 An unofficial Homebrew cask for [Try Omarchy](https://github.com/omacom/try-omarchy). Downloads the original release DMG directly from upstream; no repackaged binaries or forked app. Requires an Apple Silicon Mac running macOS 15 (Sequoia) or later.
 
-## Install
+### Install
 
 ```sh
 brew install --cask thatguysam/tap/thatguysam-try-omarchy
@@ -12,7 +33,7 @@ brew install --cask thatguysam/tap/thatguysam-try-omarchy
 
 The username prefix prevents collisions with a future official Homebrew cask. Homebrew adds the tap automatically. Open **Try Omarchy** from Applications after installation.
 
-### Already installed from a DMG?
+#### Already installed from a DMG?
 
 Shut down the guest and quit Try Omarchy first, then try adopting the identical app:
 
@@ -22,7 +43,7 @@ brew install --cask --adopt thatguysam/tap/thatguysam-try-omarchy
 
 `--adopt` only works when the existing app matches the downloaded app. If Homebrew refuses, move **only `Try Omarchy.app`** from Applications to a backup location, then run the normal install command. Do not delete the VM storage or use Factory Reset. Keep a backup of important guest data before switching installation methods.
 
-## Updates: two separate layers
+### Updates: two separate layers
 
 **The tap:** GitHub Actions checks upstream's latest stable release daily at 10:23 UTC. It creates a candidate version/checksum change, runs tests and Mac packaging checks, and commits only after they pass. It rejects prereleases, downgrades, changed same-version assets, missing checksums, unexpected download URLs, and unreviewed changes to the app's minimum macOS requirement. A new release is downloaded only when the version changes. No personal access token or external service is required; the workflow uses the repository's `GITHUB_TOKEN`.
 
@@ -55,7 +76,7 @@ Logs are in `~/Library/Logs/ThatGuySam Homebrew/try-omarchy.log`. The LaunchAgen
 
 GitHub can disable public-repository scheduled workflows after 60 days without repository activity. Check the Actions tab if release tracking stops; re-enable **Update Try Omarchy** there and use **Run workflow** to check immediately. A failed signing or packaging check leaves the previous cask version in place. Repository rules that block direct bot commits will also require a manual update or a reviewed PR workflow; this project does not bypass branch protection.
 
-## Your Linux VM is separate
+### Your Linux VM is separate
 
 This cask replaces only the Mac app. It does not run the Linux updater, migrate your guest disk, or apply every change from a new factory image to an existing VM. Use Omarchy's supported updater inside the guest. Neither ordinary uninstall nor this cask's `--zap` stanza removes VM disks or shared folders; `--zap` removes only the named Mac preferences file and can forget saved preferences. Factory Reset is destructive and is not an update mechanism.
 
